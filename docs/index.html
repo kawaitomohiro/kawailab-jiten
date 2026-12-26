@@ -840,6 +840,14 @@ body.compact .hd{transform:translateY(-100%)}
 @media (max-width:560px){.hd nav .cnt{display:none}}@media (max-width:350px){.hd nav .mknav{display:none}}
 .favs.empty .pp-h{display:flex}
 @media (max-width:820px){.maker{padding:34px var(--gut) 44px;margin-top:48px}.mk{grid-template-columns:minmax(0,1fr);gap:18px}.mk .mkph{width:132px}.mk .p{font-size:15px}.mk .acts a{width:100%;justify-content:center}}
+
+/* ===== 検品の直し（2026-12-26）トップの説明文と帯の重なり・学校にもどる ===== */
+@media (max-width:820px){
+  .hero .copy{bottom:calc(12vh + var(--wordh,300px) + 14px);background:rgba(18,48,70,.5);border-radius:14px;padding:10px 16px;margin-left:-4px;pointer-events:none}
+  .backschool{width:52px;height:52px;padding:0;justify-content:center;font-size:0;gap:0}
+}
+@media (max-width:560px){.hero .copy{font-size:13px;line-height:1.7;padding:8px 14px}}
+@media (max-width:350px){.hero .copy{display:none}}
 .tag.nl{background:#1f8a4c!important;border-color:#1f8a4c!important;color:#fff!important}
 #dBody .tags .tag.nl{background:none!important;color:#1f8a4c!important}
 </style>
@@ -970,7 +978,7 @@ body.compact .hd{transform:translateY(-100%)}
     <div class="vs-c f"><span class="vs-tag">CLOUDFLARE</span><b>Cloudflare版</b><span class="vs-url">workers.dev</span><p>Googleのアプリが止められた学校のための置き場。URLを開くだけ。記録はその端末に残ります。</p></div>
   </div>
   <div class="vs-foot">
-    <ol class="vs-flow"><li><span>1</span>「開いて使う」を押す</li><li><span>2</span>開かなければ「▶ 別の版を開く」</li><li><span>3</span>それでもだめなら もう1つの版へ</li></ol>
+    <ol class="vs-flow"><li><span>1</span>「開いて使う」を押す</li><li><span>2</span>開かなければ「▶ Web版を開く」などの ▶ ボタン</li><li><span>3</span>それでもだめなら もう1つの版へ</li></ol>
     <button type="button" class="vs-go" id="vsGo">別の版があるアプリを見る →</button>
   </div>
 </section>
@@ -3741,7 +3749,8 @@ body.compact .hd{transform:translateY(-100%)}
   function onScroll() {
     var heroH = $('top').offsetHeight;
     $('hd').classList.toggle('solid', window.pageYOffset > heroH - 70);
-    $('backSchool').classList.toggle('show', window.pageYOffset > heroH * 0.9);
+    /* 作った人より下では出さない（ボタンに重なるため。下の「学校にもどる」カードがある） */
+    $('backSchool').classList.toggle('show', window.pageYOffset > heroH * 0.9 && $('maker').getBoundingClientRect().top > window.innerHeight - 20);
     var f = $('finder'), ph = $('finderPh');
     var wide = window.innerWidth > 820;
     var was = f.classList.contains('stuck');
@@ -3804,6 +3813,12 @@ body.compact .hd{transform:translateY(-100%)}
   $('toastGo').addEventListener('click', function () { hideToast(); openShare(); });
 
   /* ---------- はじめ ---------- */
+  (function () {
+    var hero = document.querySelector('.hero'), word = hero.querySelector('.word');
+    function fit() { hero.style.setProperty('--wordh', word.offsetHeight + 'px'); }
+    fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(word);
+  })();
   $('mkDm').href = URL_X;
   $('mkStock').href = H + 'a-tozak.github.io/School_Stock/';
   ['hdLab', 'lkLab'].forEach(function (id) { $(id).addEventListener('click', function () { $('maker').scrollIntoView({ block: 'start' }); }); });
