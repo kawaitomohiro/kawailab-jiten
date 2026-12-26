@@ -820,6 +820,22 @@ body.compact .hd{transform:translateY(-100%)}
   .today .pp-h .en,.shelves .pp-h .en,.favs .pp-h .en,.popular .pp-h .en{top:-35px;height:36px;min-width:0;padding:0 14px;font-size:11px;left:calc(var(--gut) + var(--tab,0) * 5.2vw)}
   .today .pp-h h3,.shelves .pp-h h3,.favs .pp-h h3,.popular .pp-h h3{font-size:clamp(17px,5.3vw,36px)}
 }
+
+/* ===== 作った人（2026-12-26）旧KawaiLabから移した ===== */
+.maker{margin:72px 0 0;padding:52px var(--gut) 64px;background:#f6eedd;position:relative;scroll-margin-top:100px}
+.maker h3{margin:0 0 26px;font-size:clamp(26px,3.6vw,46px);line-height:1.25}
+.mk{display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;align-items:start}
+.mk .mkph{width:240px;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:#e7dcc3}
+.mk .mkph img{width:100%;height:100%;object-fit:cover;display:block}
+.mk.noph{grid-template-columns:minmax(0,1fr)}.mk.noph .mkph{display:none}
+.mk .who{font-size:15px;font-weight:700;margin:0 0 10px}
+.mk .wish{font-size:clamp(18px,2vw,25px);font-weight:700;line-height:1.75;margin:0 0 16px}
+.mk .p{font-size:16px;line-height:1.9;margin:0 0 20px;max-width:44em}
+.mk .acts{display:flex;flex-wrap:wrap;gap:12px}
+.mk .acts a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;background:var(--ink);color:#fff}
+.mk .acts a.sub{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.maker .nt{margin:30px 0 0;padding-top:18px;border-top:1px solid rgba(0,0,0,.18);font-size:14px;line-height:1.9;color:var(--ink)}
+@media (max-width:820px){.maker{padding:34px var(--gut) 44px;margin-top:48px}.mk{grid-template-columns:minmax(0,1fr);gap:18px}.mk .mkph{width:132px}.mk .p{font-size:15px}.mk .acts a{width:100%;justify-content:center}}
 .tag.nl{background:#1f8a4c!important;border-color:#1f8a4c!important;color:#fff!important}
 #dBody .tags .tag.nl{background:none!important;color:#1f8a4c!important}
 </style>
@@ -846,7 +862,7 @@ body.compact .hd{transform:translateY(-100%)}
     <button type="button" data-go="scene" class="hide-s">場面でさがす</button>
     <button type="button" data-go="sped" class="hide-s">特別支援</button>
     <button type="button" data-go="home" class="hide-s">ご家庭で</button>
-    <a id="hdLab" class="hide-s" target="_blank" rel="noopener">KawaiLab</a>
+    <button type="button" id="hdLab" class="hide-s">作った人</button>
     <button type="button" class="favnav" id="favNav"><span class="s" aria-hidden="true">&#9733;</span><span class="fl"><span class="fl-l">あとで使う</span><span class="fl-s">あとで</span></span><b id="favCnt">0</b><span class="vh">本</span></button>
     <span class="cnt" style="padding-left:10px">APPS [ <span id="hdCnt">0</span> ]</span>
   </nav>
@@ -984,6 +1000,23 @@ body.compact .hd{transform:translateY(-100%)}
 
 <main class="list" id="list" aria-live="polite"></main>
 
+<section class="maker" id="maker" aria-labelledby="mkTtl">
+  <h3 id="mkTtl">作った人</h3>
+  <div class="mk" id="mkBox">
+    <div class="mkph"><img id="mkImg" alt="KawaiLab 管理人" loading="lazy"></div>
+    <div>
+      <p class="who">KawaiLab 管理人　現役の小学校教員</p>
+      <p class="wish">学校が、子どもにとっても、先生たちにとっても、保護者にとっても、魅力ある場所になることを願っています。</p>
+      <p class="p">使い方でつまずいたとき、うまく動かないとき、「こんなアプリがほしい」というご要望も、XのDMでお受けしています。ひとりで運営しているため、お返事に時間がかかることがあります。フォローしていただくと、DMが届きやすくなります。</p>
+      <div class="acts">
+        <a id="mkDm" target="_blank" rel="noopener">@rohimotoiwaka にDMを送る</a>
+        <a id="mkStock" class="sub" target="_blank" rel="noopener">なかまの先生のサイト：SCHOOL STOCK</a>
+      </div>
+    </div>
+  </div>
+  <p class="nt">ここで紹介しているアプリは、個人が制作したものです。使用によって生じた損害・不利益・データの損失などについて、責任を負いかねます。授業や校務で使う前に、先生ご自身で動きを確かめてからお使いください。</p>
+</section>
+
 <footer class="ft">
   <div class="top">
     <nav>
@@ -995,7 +1028,7 @@ body.compact .hd{transform:translateY(-100%)}
   </div>
   <div class="links4" id="links4">
     <a class="lk" id="lkLab" target="_blank" rel="noopener" data-ico="lab" style="--lc:#2e9b6a;--lb:#e5f4ec">
-      <span class="ico"></span><span class="tx"><b>KawaiLab</b><small>アプリの紹介と、質問の掲示板</small></span><span class="ring">&#x203A;</span></a>
+      <span class="ico"></span><span class="tx"><b>質問・ご要望</b><small>XのDMでお受けしています</small></span><span class="ring">&#x203A;</span></a>
     <a class="lk" id="lkNews" target="_blank" rel="noopener" data-ico="plane" style="--lc:#2f6fb5;--lb:#e7f0fa">
       <span class="ico"></span><span class="tx"><b>新しいアプリのお知らせ</b><small>Xの @rohimotoiwaka でお知らせしています</small></span><span class="ring">&#x203A;</span></a>
     <button type="button" class="lk" id="shareBtn" data-ico="bubble" style="--lc:#e36f4f;--lb:#fcebe5">
@@ -1039,7 +1072,6 @@ body.compact .hd{transform:translateY(-100%)}
 
   /* URLは https と スラッシュ2つ を分けて書く（GASの配信で切れないように） */
   var H = 'https:' + '/' + '/';
-  var URL_LAB = H + 'script.google.com/macros/s/AKfycbyylwbAFNUTlMwMOU2iLzrnQttIGUjFuSXY83LggpCo2m7AthO_jV_woCP8uROjJ6BoSw/exec';
   var URL_X = H + 'x.com/rohimotoiwaka';
   var URL_INTENT = H + 'twitter.com/intent/tweet?text=';
  var CDN3 = H + 'cdn.jsdelivr.net/npm/three@0.128.0/';
@@ -3768,7 +3800,11 @@ body.compact .hd{transform:translateY(-100%)}
   $('toastGo').addEventListener('click', function () { hideToast(); openShare(); });
 
   /* ---------- はじめ ---------- */
-  ['hdLab', 'lkLab'].forEach(function (id) { $(id).href = URL_LAB; });
+  $('lkLab').href = $('mkDm').href = URL_X;
+  $('mkStock').href = H + 'a-tozak.github.io/School_Stock/';
+  $('hdLab').addEventListener('click', function () { $('maker').scrollIntoView({ block: 'start' }); });
+  $('mkImg').onerror = function () { $('mkBox').classList.add('noph'); };
+  $('mkImg').src = H + 'i.postimg.cc/26BLkhqX/IMG-0395.jpg';
   $('lkNews').href = URL_X;
   $('lkTop').addEventListener('click', function () { if (HZ.back) HZ.back(); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
   startLinks3d();
