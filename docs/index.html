@@ -833,8 +833,12 @@ body.compact .hd{transform:translateY(-100%)}
 .mk .p{font-size:16px;line-height:1.9;margin:0 0 20px;max-width:44em}
 .mk .acts{display:flex;flex-wrap:wrap;gap:12px}
 .mk .acts a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;background:var(--ink);color:#fff}
-.mk .acts a.sub{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.mk .fr{margin:22px 0 0;font-size:15px;line-height:1.9}.mk .fr a{font-weight:700;padding:8px 0}
 .maker .nt{margin:30px 0 0;padding-top:18px;border-top:1px solid rgba(0,0,0,.18);font-size:14px;line-height:1.9;color:var(--ink)}
+.mk .wish{word-break:auto-phrase;text-wrap:pretty}.mk .p{text-wrap:pretty}
+.hd nav .mknav{position:relative}.hd nav .mknav::after{content:'';position:absolute;inset:-15px 0}
+@media (max-width:560px){.hd nav .cnt{display:none}}@media (max-width:350px){.hd nav .mknav{display:none}}
+.favs.empty .pp-h{display:flex}
 @media (max-width:820px){.maker{padding:34px var(--gut) 44px;margin-top:48px}.mk{grid-template-columns:minmax(0,1fr);gap:18px}.mk .mkph{width:132px}.mk .p{font-size:15px}.mk .acts a{width:100%;justify-content:center}}
 .tag.nl{background:#1f8a4c!important;border-color:#1f8a4c!important;color:#fff!important}
 #dBody .tags .tag.nl{background:none!important;color:#1f8a4c!important}
@@ -862,7 +866,7 @@ body.compact .hd{transform:translateY(-100%)}
     <button type="button" data-go="scene" class="hide-s">場面でさがす</button>
     <button type="button" data-go="sped" class="hide-s">特別支援</button>
     <button type="button" data-go="home" class="hide-s">ご家庭で</button>
-    <button type="button" id="hdLab" class="hide-s">作った人</button>
+    <button type="button" id="hdLab" class="mknav">作った人</button>
     <button type="button" class="favnav" id="favNav"><span class="s" aria-hidden="true">&#9733;</span><span class="fl"><span class="fl-l">あとで使う</span><span class="fl-s">あとで</span></span><b id="favCnt">0</b><span class="vh">本</span></button>
     <span class="cnt" style="padding-left:10px">APPS [ <span id="hdCnt">0</span> ]</span>
   </nav>
@@ -1005,13 +1009,13 @@ body.compact .hd{transform:translateY(-100%)}
   <div class="mk" id="mkBox">
     <div class="mkph"><img id="mkImg" alt="KawaiLab 管理人" loading="lazy"></div>
     <div>
-      <p class="who">KawaiLab 管理人　現役の小学校教員</p>
+      <p class="who">ここのアプリを作っている、現役の小学校教員です。</p>
       <p class="wish">学校が、子どもにとっても、先生たちにとっても、保護者にとっても、魅力ある場所になることを願っています。</p>
       <p class="p">使い方でつまずいたとき、うまく動かないとき、「こんなアプリがほしい」というご要望も、XのDMでお受けしています。ひとりで運営しているため、お返事に時間がかかることがあります。フォローしていただくと、DMが届きやすくなります。</p>
       <div class="acts">
-        <a id="mkDm" target="_blank" rel="noopener">@rohimotoiwaka にDMを送る</a>
-        <a id="mkStock" class="sub" target="_blank" rel="noopener">なかまの先生のサイト：SCHOOL STOCK</a>
+        <a id="mkDm" target="_blank" rel="noopener">Xのページを開く（DMはこちらから）</a>
       </div>
+      <p class="fr">なかまの先生のサイトもあります。<a id="mkStock" target="_blank" rel="noopener">SCHOOL STOCK</a>（おたよりに使えるイラストや、そのまま刷れるプリント）</p>
     </div>
   </div>
   <p class="nt">ここで紹介しているアプリは、個人が制作したものです。使用によって生じた損害・不利益・データの損失などについて、責任を負いかねます。授業や校務で使う前に、先生ご自身で動きを確かめてからお使いください。</p>
@@ -1027,8 +1031,8 @@ body.compact .hd{transform:translateY(-100%)}
     <span class="en">APPS [ <span id="ftCnt">0</span> ]</span>
   </div>
   <div class="links4" id="links4">
-    <a class="lk" id="lkLab" target="_blank" rel="noopener" data-ico="lab" style="--lc:#2e9b6a;--lb:#e5f4ec">
-      <span class="ico"></span><span class="tx"><b>質問・ご要望</b><small>XのDMでお受けしています</small></span><span class="ring">&#x203A;</span></a>
+    <button type="button" class="lk" id="lkLab" data-ico="lab" style="--lc:#2e9b6a;--lb:#e5f4ec">
+      <span class="ico"></span><span class="tx"><b>質問・ご要望</b><small>「作った人」の所でご案内しています</small></span><span class="ring">&#x203A;</span></button>
     <a class="lk" id="lkNews" target="_blank" rel="noopener" data-ico="plane" style="--lc:#2f6fb5;--lb:#e7f0fa">
       <span class="ico"></span><span class="tx"><b>新しいアプリのお知らせ</b><small>Xの @rohimotoiwaka でお知らせしています</small></span><span class="ring">&#x203A;</span></a>
     <button type="button" class="lk" id="shareBtn" data-ico="bubble" style="--lc:#e36f4f;--lb:#fcebe5">
@@ -3384,7 +3388,7 @@ body.compact .hd{transform:translateY(-100%)}
     $('favs').classList.toggle('empty', !list.length);
     $('favBox').innerHTML = list.length
       ? '<div class="poplist">' + list.map(function (a) { return miniItem(a, 'pi', '&#9733; とってある', 'data-fid'); }).join('') + '</div>'
-      : '<div class="favempty"><span class="st">&#9734;</span><span>アプリをくわしく開くと「☆ あとで使う」があります。押すと、ここに集まります。</span></div>';
+      : '<div class="favempty"><span class="st">&#9734;</span><span>「☆ あとで使う」を押したアプリが、ここに集まります。</span></div>';
   }
 
   /* 今日の3本：日づけで決まる。同じ日はだれが開いても同じ3本。
@@ -3800,11 +3804,12 @@ body.compact .hd{transform:translateY(-100%)}
   $('toastGo').addEventListener('click', function () { hideToast(); openShare(); });
 
   /* ---------- はじめ ---------- */
-  $('lkLab').href = $('mkDm').href = URL_X;
+  $('mkDm').href = URL_X;
   $('mkStock').href = H + 'a-tozak.github.io/School_Stock/';
-  $('hdLab').addEventListener('click', function () { $('maker').scrollIntoView({ block: 'start' }); });
-  $('mkImg').onerror = function () { $('mkBox').classList.add('noph'); };
-  $('mkImg').src = H + 'i.postimg.cc/26BLkhqX/IMG-0395.jpg';
+  ['hdLab', 'lkLab'].forEach(function (id) { $(id).addEventListener('click', function () { $('maker').scrollIntoView({ block: 'start' }); }); });
+  var mkSrc = ['kawaitomohiro.github.io/kawailab-jiten/img/tsukutta-hito.jpg', 'i.postimg.cc/26BLkhqX/IMG-0395.jpg'];
+  $('mkImg').onerror = function () { if (mkSrc.length) $('mkImg').src = H + mkSrc.shift(); else $('mkBox').classList.add('noph'); };
+  $('mkImg').src = H + mkSrc.shift();
   $('lkNews').href = URL_X;
   $('lkTop').addEventListener('click', function () { if (HZ.back) HZ.back(); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
   startLinks3d();
